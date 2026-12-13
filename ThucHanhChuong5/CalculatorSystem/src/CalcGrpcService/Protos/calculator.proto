@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option csharp_namespace = "CalcGrpc";
+
+package calc;
+
+service Calculator {
+  rpc Add (CalcRequest) returns (CalcReply);
+  rpc Subtract (CalcRequest) returns (CalcReply);
+  rpc Multiply (CalcRequest) returns (CalcReply);
+  rpc Divide (CalcRequest) returns (CalcReply);
+}
+
+message CalcRequest {
+  double a = 1;
+  double b = 2;
+}
+
+message CalcReply {
+  double result = 1;
+}
