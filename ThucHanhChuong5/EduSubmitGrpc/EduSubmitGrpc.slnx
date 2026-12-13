@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Grading.GrpcService/Grading.GrpcService.csproj" />
+  <Project Path="Submission.Api/Submission.Api.csproj" />
+</Solution>
