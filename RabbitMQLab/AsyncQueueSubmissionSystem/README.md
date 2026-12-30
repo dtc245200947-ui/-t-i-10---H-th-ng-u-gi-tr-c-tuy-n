@@ -32,3 +32,10 @@ dotnet run --project src/Grading.Worker
 # Terminal 4
 dotnet run --project src/Submission.RealtimeClient -- http://localhost:5200 http://localhost:5300
 ```
+
+## Postman
+
+Import `postman/EduSubmit.postman_collection.json` into Postman. Its **Submit
+assignment** request matches the lab request: `POST
+http://localhost:5200/api/submissions` with the sample assignment JSON. A
+successful request returns `202 Accepted`.
