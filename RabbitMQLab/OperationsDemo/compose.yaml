@@ -1,0 +1,24 @@
+services:
+  webapi:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: src/WebApi/Dockerfile
+    ports:
+      - "127.0.0.1:5000:8080"
+    environment:
+      DEMO_BackendUrl: http://backendworker:8080
+      DEMO_Logging__LogLevel__Default: Information
+    depends_on:
+      backendworker:
+        condition: service_healthy
+  backendworker:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: src/BackendWorker/Dockerfile
+    environment:
+      DEMO_Logging__LogLevel__Default: Information
+      DEMO_WorkDelayMs: "${WORK_DELAY_MS:-0}"
+      DEMO_FailWork: "${FAIL_WORK:-false}"
+    stop_grace_period: 35s
